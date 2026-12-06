@@ -322,6 +322,11 @@ def render_pin(page, template, screenshot, copy, out_path, palette="sage"):
         tmp.unlink(missing_ok=True)
 
 
+def build_link(base, pin_id):
+    """Product URL + per-pin UTM tracking (existing query string is replaced, so this is idempotent)."""
+    return f"{base.split('?')[0]}?utm_source=pinterest&utm_medium=social&utm_campaign={pin_id}"
+
+
 def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -460,7 +465,7 @@ def main():
                 "screenshot": shot.name,
                 "palette": palette,
                 "image_sha256": digest,
-                "link": product["link"],
+                "link": build_link(product["link"], pin_id),
                 "status": "pending",
             })
             save_queue(queue)  # persist after every pin so a crash loses nothing
