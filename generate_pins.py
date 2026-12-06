@@ -124,7 +124,7 @@ Return JSON with exactly these keys:
 
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
-DEFAULT_MODEL = "gemini-2.5-flash"  # fast Flash model; auto-falls back via ListModels if unavailable
+DEFAULT_MODEL = "gemini-3.5-flash-lite"  # fast Flash model; auto-falls back via ListModels if unavailable
 _active_model = None  # resolved model, cached for the whole run
 
 
@@ -387,7 +387,7 @@ def main():
     ap.add_argument("--count", type=int, default=5, help="number of pins to generate")
     ap.add_argument("--top-up", type=int, default=None, metavar="N",
                     help="generate just enough pins so that N are pending (overrides --count)")
-    ap.add_argument("--model", default=None, help="Gemini model (default: env GEMINI_MODEL or gemini-2.5-flash)")
+    ap.add_argument("--model", default=None, help="Gemini model (default: env GEMINI_MODEL or gemini-3.5-flash-lite)")
     ap.add_argument("--dry-run", action="store_true", help="skip Gemini, use placeholder copy (for testing layout)")
     args = ap.parse_args()
 
