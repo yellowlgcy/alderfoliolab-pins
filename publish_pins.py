@@ -4,6 +4,7 @@
 Usage:  python publish_pins.py --limit 1 [--dry-run]
 """
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -80,7 +81,16 @@ def save_queue(path, queue):
     tmp.replace(path)  # atomic replace: never a half-written queue
 
 
+def image_hash(rec):
+    """SHA-256 of the local PNG when present, else the hash stored in the queue."""
+    f = ROOT / rec["image_path"]
+    if f.exists():
+        return hashlib.sha256(f.read_bytes()).hexdigest()
+    return rec.get("image_sha256", "")
+
+
 def build_payload(rec, image_base_url):
+    # Only the bare filename is appended, so PINS_IMAGE_BASE_URL may (and should) already end in /output/
     filename = Path(rec["image_path"]).name
     return {
         "title": rec["seo_title"][:100],
@@ -114,7 +124,10 @@ def main():
     if not args.queue.exists():
         sys.exit(f"{args.queue} not found. Run generate_pins.py first.")
     queue = json.loads(args.queue.read_text(encoding="utf-8"))
-    pending = [r for r in queue if r.get("status", "pending") != "published"]
+    # only status == "pending" is ever processed (published / skipped_duplicate / failed-final are left alone)
+    pending = [r for r in queue if r.get("status", "pending") == "pending"]
+    published_hashes = {r.get("image_sha256") or image_hash(r) for r in queue if r.get("status") == "published"}
+    published_hashes.discard("")
     print(f"Queue: {len(queue)} total, {len(pending)} pending. Webhook: "
           f"{mask(webhook) if webhook else '(not set)'}. Mode: {'DRY-RUN' if args.dry_run else 'LIVE'}. "
           f"Limit: {args.limit}")
@@ -122,7 +135,17 @@ def main():
     sent = failed = 0
     batch = pending[:max(args.limit, 0)]
     for rec in batch:
+        digest = image_hash(rec)
+        if digest and digest in published_hashes:
+            rec["status"] = "skipped_duplicate"
+            rec["last_error"] = f"identical image (sha256 {digest[:12]}) already published"
+            print(f"\n[{rec.get('id', '?')}] SKIPPED duplicate image {digest[:12]}")
+            if not args.dry_run:
+                save_queue(args.queue, queue)
+            continue
         payload = build_payload(rec, image_base)
+        if payload["image_url"].count("/output/") > 1:
+            print(f"  WARNING: image_url has a duplicated /output/ segment: {payload['image_url']}")
         print(f"\n[{rec.get('id', '?')}] {payload['title'][:70]} -> board '{payload['target_board']}' "
               f"(angle: {payload['angle']})")
         if args.dry_run:
@@ -143,14 +166,17 @@ def main():
                 print("Aborting run (fatal error).")
                 break
             continue
-        rec.update(status="published", published_at=datetime.now().isoformat(timespec="seconds"))
+        rec.update(status="published", published_at=datetime.now().isoformat(timespec="seconds"),
+                   image_sha256=digest)
+        published_hashes.add(digest)
         rec.pop("last_error", None)
         save_queue(args.queue, queue)  # persist right after each success
         sent += 1
         print(f"  SENT (HTTP {status}) response: {body!r}")
         time.sleep(1)
 
-    print(f"\nDone. sent={sent} failed={failed} remaining_pending={len(pending) - sent}")
+    left = sum(1 for r in queue if r.get("status", "pending") == "pending")
+    print(f"\nDone. sent={sent} failed={failed} remaining_pending={left}")
 
 
 if __name__ == "__main__":
