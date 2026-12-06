@@ -12,7 +12,9 @@
     "angle": "Offline Freedom",
     "template": "template1.html",
     "screenshot": "screen2_mocha.png",
-    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline"
+    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline",
+    "status": "published",
+    "published_at": "2026-12-06T03:04:29"
   },
   {
     "id": "20261206-023207-41e207",
@@ -27,7 +29,9 @@
     "angle": "Kid Mode",
     "template": "template3.html",
     "screenshot": "screen4_kidmode.png",
-    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline"
+    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline",
+    "status": "published",
+    "published_at": "2026-12-06T03:26:29"
   },
   {
     "id": "20261206-023209-0cd395",
@@ -42,7 +46,9 @@
     "angle": "Stress-Free Portfolio",
     "template": "template1.html",
     "screenshot": "screen1_sage.png",
-    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline"
+    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline",
+    "status": "published",
+    "published_at": "2026-12-06T03:28:12"
   },
   {
     "id": "20261206-023210-0acf79",
@@ -57,7 +63,9 @@
     "angle": "No Subscription",
     "template": "template3.html",
     "screenshot": "screen2_mocha.png",
-    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline"
+    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline",
+    "status": "published",
+    "published_at": "2026-12-06T03:28:13"
   },
   {
     "id": "20261206-023212-bbaf8d",
@@ -72,6 +80,8 @@
     "angle": "Loop Scheduling",
     "template": "template4.html",
     "screenshot": "screen5_loop.png",
-    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline"
+    "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline",
+    "status": "published",
+    "published_at": "2026-12-06T03:28:14"
   }
 ]

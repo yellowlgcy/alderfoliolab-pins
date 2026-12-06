@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "name": "Homeschool Planner Pro v2.0",
+      "link": "https://www.etsy.com/listing/4633279528/homeschool-planner-pro-v20-offline",
+      "features": [
+        "100% Offline single-file HTML app",
+        "No Subscription",
+        "No Notion needed",
+        "Kid Mode",
+        "Loop Scheduler",
+        "Attendance & Curriculum Tracker",
+        "Portfolio & 4 Printable PDF templates",
+        "3 Calm Themes (Sage Botanical, Warm Mocha, Minimal Dark)"
+      ],
+      "target_boards": [
+        "Digital Homeschool Planners",
+        "Homeschool Organization Ideas",
+        "Loop Scheduling & Routines",
+        "Homeschool Portfolio & Records",
+        "Offline & Minimalist Planning"
+      ]
+    }
+  ]
+}
