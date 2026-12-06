@@ -35,7 +35,9 @@ def load_env():
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip().strip("'\""))
+                k = k.strip()
+                if not os.environ.get(k):  # real environment (e.g. GitHub secrets) wins; empty counts as unset
+                    os.environ[k] = v.strip().strip("'\"")
 
 
 def mask(url):
@@ -105,7 +107,9 @@ def main():
     if not args.dry_run:
         missing = [k for k, v in (("MAKE_WEBHOOK_URL", webhook), ("PINS_IMAGE_BASE_URL", image_base)) if not v]
         if missing:
-            sys.exit(f"Missing in .env: {', '.join(missing)} (see .env.example) - or use --dry-run.")
+            sys.exit(f"Missing or empty: {', '.join(missing)}. Set it as an environment variable "
+                     "(GitHub: Settings > Secrets and variables > Actions, and pass it in the workflow env) "
+                     "or in .env (see .env.example) - or use --dry-run.")
 
     if not args.queue.exists():
         sys.exit(f"{args.queue} not found. Run generate_pins.py first.")
