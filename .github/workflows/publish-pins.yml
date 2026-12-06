@@ -24,6 +24,7 @@ jobs:
       - name: Publish next pending pin
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          PINS_IMAGE_BASE_URL: ${{ secrets.PINS_IMAGE_BASE_URL }}
         run: |
           python publish_pins.py --limit 1
 
